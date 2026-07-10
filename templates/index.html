@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Clone</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Flipkart Navbar -->
+    <nav class="bg-[#2874f0] text-white py-3 px-10 flex items-center justify-between shadow-md">
+        <div class="flex items-center space-x-5">
+            <h1 class="text-2xl font-italic font-bold tracking-wide">Flipkart</h1>
+            <input type="text" placeholder="Search for products, brands and more" class="w-96 px-4 py-1.5 text-black rounded-sm text-sm outline-none bg-white">
+        </div>
+        <div class="space-x-6 font-semibold">
+            <a href="#" class="bg-white text-[#2874f0] px-6 py-1 rounded-sm">Login</a>
+            <a href="#">Become a Seller</a>
+            <a href="#">Cart</a>
+        </div>
+    </nav>
+
+    <!-- Product Grid -->
+    <div class="max-w-7xl mx-auto p-6">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800">Top Offers on Electronics</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for product in products %}
+            <div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="h-48 w-full object-contain mb-4">
+                <h3 class="font-bold text-gray-900 truncate">{{ product.name }}</h3>
+                <div class="flex items-center space-x-2 mt-2">
+                    <span class="text-xl font-bold text-gray-900">{{ product.price }}</span>
+                    <span class="text-sm text-gray-400 line-through">{{ product.old_price }}</span>
+                    <span class="text-sm text-green-600 font-semibold">{{ product.discount }}</span>
+                </div>
+                <a href="/product/{{ product.id }}" class="mt-4 block text-center bg-[#ff9f00] text-white py-2 rounded font-semibold hover:bg-orange-600">
+                    View Details
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
